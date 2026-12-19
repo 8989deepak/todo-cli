@@ -14,6 +14,7 @@ def main():
     sub.add_parser("list")
     a = sub.add_parser("add"); a.add_argument("text")
     d = sub.add_parser("done"); d.add_argument("n", type=int)
+    r = sub.add_parser("delete"); r.add_argument("n", type=int)
     args = p.parse_args()
 
     items = load()
@@ -23,6 +24,9 @@ def main():
     elif args.cmd == "done":
         items[args.n - 1]["done"] = True
         save(items); print("Done.")
+    elif args.cmd == "delete":
+        items.pop(args.n - 1)
+        save(items); print("Deleted.")
     else:
         for i, t in enumerate(items, 1):
             print(f"{i}. [{'x' if t['done'] else ' '}] {t['text']}")
